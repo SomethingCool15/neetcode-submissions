@@ -21,7 +21,9 @@ export const viewport: Viewport = { themeColor: "#0d0e0c", colorScheme: "dark" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    // suppressHydrationWarning: the inline script below adds the "js" class before React hydrates.
+    // It only applies to <html>'s own attributes, not to anything inside it.
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* lets CSS know JS is available, before first paint (for reveal animations) */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
