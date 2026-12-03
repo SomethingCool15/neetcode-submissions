@@ -1,0 +1,199 @@
+/* =========================================================
+   GREENBUILD — theme tokens + pixel UI components
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap");
+
+@property --iris { syntax: "<length-percentage>"; inherits: false; initial-value: 150%; }
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+:root {
+  /* palette */
+  --k: #0b0e14; --n: #1d2433; --s: #2e3a52; --t: #4a5a7a; --m: #8a9bb8; --w: #e8ecf4;
+  --F: #1f4d3a; --f: #2f7d4f; --G: #52b55a; --l: #a8e06c;
+  --D: #1e5a8c; --W: #3c9ad6; --o: #9fe3ff;
+  --y: #e2b04a; --b: #a8693a; --R: #e0484f; --r: #ff9f8f;
+  --H: #6b3f24; --S: #f0c29a; --p: #8a5ad6;
+
+  /* semantics */
+  --bg: var(--k);
+  --text: var(--w);
+  --muted: var(--m);
+  --pass: var(--G);
+  --fail: var(--R);
+  --interact: var(--y);
+  --curse: var(--p);
+  --link: var(--o);
+
+  /* pixel scale — one "art pixel" in CSS px */
+  --px: 3px;
+  --font-ui: "Pixelify Sans", ui-monospace, monospace;
+  --font-mono: "VT323", ui-monospace, monospace;
+  --step: steps(4, end);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 20px/1.45 var(--font-ui);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+canvas, .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+:focus-visible { outline: var(--px) solid var(--o); outline-offset: var(--px); }
+a { color: var(--link); text-underline-offset: 4px; }
+
+/* ---------- nine-slice windows ---------- */
+.win {
+  border: calc(var(--px) * 4) solid transparent;
+  border-image: url("../img/frame.svg") 4 fill / calc(var(--px) * 4) stretch;
+  padding: calc(var(--px) * 3) calc(var(--px) * 4);
+  color: var(--w);
+  position: relative;
+}
+.win--gold   { border-image-source: url("../img/gold.svg"); }
+.win--danger { border-image-source: url("../img/danger.svg"); }
+.win--pass   { border-image-source: url("../img/pass.svg"); }
+.win--paper  { border-image-source: url("../img/paper.svg"); color: var(--k); }
+.win__title {
+  position: absolute; top: calc(var(--px) * -7); left: calc(var(--px) * 3);
+  background: var(--k); color: var(--y); padding: 0 8px;
+  font-size: 16px; letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* window open: pixel-honest stepped scale */
+@keyframes win-open {
+  0%   { transform: scale(.2, .05); opacity: 0; }
+  40%  { transform: scale(1, .05); opacity: 1; }
+  100% { transform: scale(1, 1); }
+}
+.win--open { animation: win-open .32s steps(6, end) both; transform-origin: 50% 50%; }
+
+/* ---------- buttons ---------- */
+.btn {
+  --c: var(--G); --c2: var(--f); --hi: var(--l);
+  font: 600 18px/1 var(--font-ui); color: var(--k); cursor: pointer;
+  background: var(--c); border: 0; padding: 12px 18px 15px;
+  box-shadow:
+    inset 0 calc(var(--px) * -1) 0 var(--c2),
+    inset 0 var(--px) 0 var(--hi),
+    0 calc(var(--px) * -1) 0 var(--k), 0 var(--px) 0 var(--k),
+    calc(var(--px) * -1) 0 0 var(--k), var(--px) 0 0 var(--k),
+    0 calc(var(--px) * 2) 0 var(--k);
+  transform: translateY(0);
+  transition: transform 60ms steps(1), box-shadow 60ms steps(1);
+}
+.btn:hover { --c: var(--l); }
+.btn:active { transform: translateY(var(--px)); box-shadow:
+    inset 0 var(--px) 0 var(--c2),
+    0 calc(var(--px) * -1) 0 var(--k), 0 var(--px) 0 var(--k),
+    calc(var(--px) * -1) 0 0 var(--k), var(--px) 0 0 var(--k); }
+.btn--gold { --c: var(--y); --c2: var(--b); --hi: #ffe59a; }
+.btn--gold:hover { --c: #ffe59a; }
+.btn--danger { --c: var(--R); --c2: #8c2530; --hi: var(--r); color: var(--w); }
+.btn--danger:hover { --c: var(--r); color: var(--k); }
+.btn--curse { --c: var(--p); --c2: #4e2f86; --hi: #c3a3ff; color: var(--w); }
+.btn--ghost { --c: var(--n); --c2: var(--k); --hi: var(--t); color: var(--w); }
+.btn--ghost:hover { --c: var(--s); }
+
+/* key caps */
+kbd {
+  font: 400 16px/1 var(--font-mono); color: var(--w); background: var(--s);
+  padding: 2px 7px 4px; box-shadow: inset 0 -3px 0 var(--k), 0 0 0 2px var(--t);
+}
+
+/* ---------- dialog ---------- */
+.dialog { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.dialog__portrait { width: calc(16px * 5); height: calc(16px * 5); background: var(--s); box-shadow: 0 0 0 var(--px) var(--k), 0 0 0 calc(var(--px)*2) var(--t); }
+.dialog__name { color: var(--y); font-weight: 600; margin-bottom: 4px; }
+.dialog__text { min-height: 3em; }
+.dialog__more { position: absolute; right: 14px; bottom: 6px; color: var(--y); animation: bob .8s steps(2) infinite; }
+@keyframes bob { 50% { transform: translateY(4px); } }
+.caret::after { content: "▌"; color: var(--G); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- loot tags ---------- */
+.loot { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font: 400 18px/1 var(--font-mono); padding: 3px 8px 5px;
+  background: var(--s); color: var(--o);
+  box-shadow: 0 0 0 2px var(--k), inset 0 -2px 0 var(--k);
+}
+.tag--rare { color: var(--y); }
+.tag--epic { color: #c3a3ff; }
+
+/* ---------- HUD chips ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 16px/1 var(--font-ui); padding: 8px 12px; background: rgba(11,14,20,.82);
+  box-shadow: 0 0 0 var(--px) var(--k), inset 0 0 0 2px var(--t);
+}
+.chip .dot { width: 9px; height: 9px; background: var(--G); box-shadow: 0 0 0 2px var(--k); }
+.chip--fail .dot { background: var(--R); animation: blink .6s steps(1) infinite; }
+
+/* ---------- test runner log ---------- */
+.log { font: 400 21px/1.25 var(--font-mono); color: var(--m); }
+.log .suite { color: var(--w); }
+.log .ok   { color: var(--G); }
+.log .bad  { color: var(--R); }
+.log .dim  { color: var(--t); }
+.log .exp  { color: var(--G); }
+.log .rec  { color: var(--r); }
+.log .sum  { color: var(--w); }
+.log .badge { display: inline-block; padding: 0 6px; color: var(--k); }
+.log .badge--pass { background: var(--G); }
+.log .badge--fail { background: var(--R); color: var(--w); }
+.log .stack { color: var(--t); padding-left: 2ch; }
+.log .row { animation: row-in .18s steps(3) both; }
+@keyframes row-in { from { opacity: 0; transform: translateX(-12px); } }
+
+/* ---------- relic cards ---------- */
+.relic {
+  display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: center;
+  padding: 10px 12px; background: var(--n); cursor: pointer; text-align: left; color: var(--w);
+  font: inherit; border: 0;
+  box-shadow: 0 0 0 var(--px) var(--k), inset 0 0 0 2px var(--s);
+}
+.relic:hover { box-shadow: 0 0 0 var(--px) var(--k), inset 0 0 0 2px var(--p); }
+.relic[aria-pressed="true"] {
+  background: #2a1d45;
+  box-shadow: 0 0 0 var(--px) var(--k), inset 0 0 0 2px #c3a3ff, 0 0 18px rgba(138,90,214,.55);
+  animation: cursed 1.4s steps(2) infinite;
+}
+@keyframes cursed { 50% { filter: hue-rotate(-25deg) brightness(1.15); } }
+.relic__icon { grid-row: span 2; font-size: 30px; line-height: 1; text-align: center; }
+.relic__name { font-weight: 600; font-size: 17px; }
+.relic__fx { font: 400 17px/1.1 var(--font-mono); color: #c3a3ff; }
+
+/* ---------- transitions ---------- */
+.iris {
+  clip-path: circle(var(--iris) at var(--ix, 50%) var(--iy, 50%));
+  transition: --iris .7s steps(14, end);
+}
+.iris--closed { --iris: 0%; }
+
+@keyframes shake {
+  0%,100% { transform: translate(0,0); }
+  20% { transform: translate(calc(var(--px)*-2), var(--px)); }
+  40% { transform: translate(calc(var(--px)*2), calc(var(--px)*-1)); }
+  60% { transform: translate(calc(var(--px)*-1), calc(var(--px)*2)); }
+  80% { transform: translate(var(--px), 0); }
+}
+.shake { animation: shake .3s steps(5) both; }
+
+@keyframes flash-red { 0% { box-shadow: inset 0 0 0 999px rgba(224,72,79,.45); } 100% { box-shadow: inset 0 0 0 999px rgba(224,72,79,0); } }
+.flash-red { animation: flash-red .35s steps(4) both; }
+
+/* CRT-ish vignette + scanlines, applied over the game */
+.scanlines::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,.12) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
