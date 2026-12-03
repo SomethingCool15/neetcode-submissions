@@ -10,7 +10,7 @@ const FONT = '"VT323", monospace';
 
 const MENU = [
   { cmd: "whoami", label: "WHOAMI.EXE", desc: "who is behind the signal" },
-  { cmd: "career", label: "CAREER.LOG", desc: "4 employers · 2022 → now" },
+  { cmd: "career", label: "CAREER.LOG", desc: "5 teams · 2021 → now" },
   { cmd: "projects", label: "PROJECTS.DIR", desc: "things built after hours" },
   { cmd: "skills", label: "SKILLS.DAT", desc: "inventory" },
   { cmd: "test", label: "RUN_TESTS.BAT", desc: "real tests vs. this monitor" },
@@ -232,11 +232,11 @@ export class GTOS {
         P(RESUME.name, C.hi); P(RESUME.title, C.dim); P(RESUME.location, C.dim); B();
         wrap(RESUME.summary, n).forEach((l) => P(l)); B();
         P("EDUCATION", C.amber); wrap(RESUME.education, n).forEach((l) => P(l)); B();
-        P("4+ YEARS  ·  -85% SETUP TIME  ·  BUGS CAUGHT 16H EARLIER", C.cyan);
+        P("PLAYWRIGHT · ZERO-FLAKE CI · 10 PARALLEL SHARDS", C.cyan);
         break;
       case "career":
         for (const j of RESUME.jobs) {
-          out.push([[`${fmt(j.start)} → ${fmt(j.end)}  `, C.dim], [j.company, C.hi], [`  ${j.role.toUpperCase()} · ${j.place.toUpperCase()}`, C.amber]]);
+          out.push([[`${fmt(j.start)} → ${fmt(j.end)}  `, C.dim], [j.company, C.hi], [`  ${j.role.toUpperCase()}${j.place ? " · " + j.place.toUpperCase() : ""}`, C.amber]]);
           j.bullets.forEach((b) => wrap(b, n - 4).forEach((l, i) => out.push([[i ? "    " : "  + ", C.dim], [l, C.fg]])));
           out.push([["  [" + j.tags.join("] [") + "]", C.cyan]]); B();
         }
